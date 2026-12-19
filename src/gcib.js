@@ -103,14 +103,7 @@ export async function runKernelExploit(p, chain, log) {
   if (paCmd.hi === 0xffffffff && paCmd.low === 0xffffffff)
     throw new Error("dmem alloc failed");
 
-  try {
-    const maddr = chain.syscalls[SYS_MMAP];
-    const stub = p.read8(maddr);
-    say("SYS_MMAP stub@" + hex(maddr) + " bytes=" + hex(stub));
-    await bc("stub bytes=" + hex(stub));
-  } catch (e) {
-    say("stub read failed: " + e);
-  }
+  await bc("entering mapDmem");
 
   const isBadVa = (va) => !va || (va.hi >>> 0) >= 0x8000 ||
     (va.hi === 0 && (va.low >>> 0) < 0x10000);
