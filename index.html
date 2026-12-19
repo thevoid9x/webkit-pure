@@ -13,10 +13,20 @@
 </head>
 <body>
   <div id="console"></div>
-  <script src="./src/firmware.js"></script>
-  <script src="./src/main.js"></script>
-  <script src="./src/rop.js"></script>
-  <script src="./src/utils/syscalls.js"></script>
-  <script type="module" src="./src/site.js"></script>
+  <script>
+    (async () => {
+      const v = Date.now();
+      for (const s of ["./src/firmware.js", "./src/main.js", "./src/rop.js", "./src/utils/syscalls.js"]) {
+        await new Promise((res, rej) => {
+          const el = document.createElement("script");
+          el.src = s + "?v=" + v;
+          el.onload = res;
+          el.onerror = rej;
+          document.head.appendChild(el);
+        });
+      }
+      await import("./src/site.js?v=" + v);
+    })().catch((e) => { document.getElementById("console").textContent = "loader error: " + e; });
+  </script>
 </body>
 </html>

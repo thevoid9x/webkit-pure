@@ -269,7 +269,7 @@ async function main(userlandRW) {
     log("window.p / window.chain available", "info");
     return { done: true };
   }
-  const { runKernelExploit } = await import("./gcib.js");
+  const { runKernelExploit } = await import("./gcib.js?v=" + Date.now());
   return await runKernelExploit(p, chain, log);
 }
 
