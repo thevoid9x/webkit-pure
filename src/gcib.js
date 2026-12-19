@@ -13,7 +13,6 @@
 //
 // Tunables: window.GCIB_CFG = { wrRawPa: true, dmaDirRead: 0x50000000, ... }
 
-import { SYS_OPEN, SYS_CLOSE, SYS_IOCTL, SYS_MMAP } from "./utils/syscalls.js";
 import { int64 } from "./utils/int64.js";
 
 const DMEM_ALLOC = 0xC0288001;
