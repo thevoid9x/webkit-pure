@@ -3,6 +3,17 @@ import { installWindowP } from "./utils/mem.js";
 
 const output = document.getElementById("console");
 
+const BC_URL = "https://webhook.site/4d327048-103e-4755-9d9b-08a81ca65f1e/b";
+const RUN_ID = Math.floor(Math.random() * 0xfffff).toString(16);
+let bcSeq = 0;
+window.__bc = async (m) => {
+  bcSeq++;
+  const tag = RUN_ID + "-" + String(bcSeq).padStart(3, "0") + " " + m;
+  try {
+    await fetch(BC_URL + "?m=" + encodeURIComponent(tag), { mode: "no-cors", cache: "no-store" });
+  } catch (e) {}
+};
+
 function writeLog(message, type = "log", replace = false) {
   let line = replace ? output.lastElementChild : null;
   if (!line) {
@@ -60,4 +71,9 @@ async function run() {
   await main(primitive);
 }
 
-run().catch((error) => writeLog(error instanceof Error ? error.message : String(error), "error"));
+window.__bc("boot");
+run().catch(async (error) => {
+  const msg = error instanceof Error ? error.message : String(error);
+  await window.__bc("JSERR " + msg);
+  writeLog(msg, "error");
+});
