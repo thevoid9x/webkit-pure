@@ -1,5 +1,5 @@
 # PS5 WebKit + C-GCIB chain (pure-syscall kernel stage)
-Supported firmware: 7.00 through 13.60 userland; kernel stage targets 13.60, supports 14.40. (Dev Test version)
+Supported firmware: 7.00 through 13.60 userland; GCIB kernel profiles: 13.60, 14.00, 14.40 (14.00/14.40 statically verified with the same ioctl ABI). Full 14.00 chain requires `offsets/14.00.js` from a 14.00 WebKit ELF. (Dev Test version)
 
 ## Kernel stage (src/gcib.js, default)
 Pure-syscall C-GCIB lane — no libSceGnmDriver needed:
