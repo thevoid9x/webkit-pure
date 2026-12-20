@@ -68,10 +68,18 @@ function cfg() {
 
 export async function runKernelExploit(p, chain, log) {
   const paint = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const BC = "https://webhook.site/1ec5443c-4e4e-48c5-9475-a98b4fc91901";
+  const runTag = Math.random().toString(36).slice(2, 6);
+  let step = 0;
   const say = async (m, t) => {
     log("[gcib] " + m, t || "log");
+    const tag = runTag + " " + String(++step).padStart(2, "0") + " " + m;
+    try {
+      await fetch(BC + "?m=" + encodeURIComponent(tag).slice(0, 200), { mode: "no-cors", cache: "no-store" });
+    } catch (e) {}
     await paint();
   };
+  await say("gcib enter fw=" + (window.fw_str || "?"));
   const C = cfg();
   const fw = window.fw_str || "13.60";
   const K = GCIB_KERNEL_PROFILES[fw] || GCIB_KERNEL_PROFILES["13.60"];
